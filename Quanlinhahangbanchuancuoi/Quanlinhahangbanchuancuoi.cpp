@@ -276,17 +276,17 @@ void menuShowStatistics(Restaurant& res) {
 
 void printMainMenu() {
     cout << "\n=========== RESTAURANT SYSTEM ===========\n";
-    cout << "1. Load menu from file\n";
-    cout << "2. Show menu\n";
-    cout << "3. Add menu item\n";
-    cout << "4. Update menu item\n";
-    cout << "5. Remove menu item\n";
-    cout << "6. Find menu item by ID\n";
-    cout << "7. Add customer\n";
-    cout << "8. Show customers\n";
-    cout << "9. Create bill\n";
-    cout << "10. Show all bills\n";
-    cout << "11. Show statistics\n";
+    cout << "1. Tai Menu tu file \n";
+    cout << "2. Hien thi menu\n";
+    cout << "3. Them mon vao menu \n";
+    cout << "4. Cap nhat menu \n";
+    cout << "5. Xoa mon khoi menu \n";
+    cout << "6. Tim kiem menu theo ma \n";
+    cout << "7. Them Khach hang \n";
+    cout << "8. Hien thi khach hang \n";
+    cout << "9. Tao bill\n";
+    cout << "10. Hien thi tat ca cac bills\n";
+    cout << "11. Thong ke doanh thu\n";
     cout << "0. Exit\n";
     cout << "=========================================\n";
     cout << "Your choice: ";
