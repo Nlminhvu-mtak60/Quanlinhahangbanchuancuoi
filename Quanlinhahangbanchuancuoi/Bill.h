@@ -56,4 +56,4 @@ public:
 	void display() const;// Hiển thị thông tin hóa đơn
 };
 
-#endif // BILL_H
+#endif
