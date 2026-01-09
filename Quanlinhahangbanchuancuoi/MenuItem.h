@@ -10,7 +10,6 @@ protected:
     string name;
     double price;
     string category;
-    int stock;
 
 public:
     MenuItem();
