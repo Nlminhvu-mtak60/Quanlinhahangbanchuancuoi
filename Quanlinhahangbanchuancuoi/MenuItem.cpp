@@ -6,7 +6,7 @@ MenuItem::MenuItem()
     : id(0), name(""), price(0.0), category(""), stock(0) {
 }
 
-MenuItem::MenuItem(int _id,
+MenuItem::MenuItem(int _id, 
     const string& _name,
     double _price,
     const string& _category,

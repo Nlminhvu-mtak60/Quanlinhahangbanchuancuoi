@@ -9,10 +9,12 @@ Table::Table(int _id, int _capacity)
     : id(_id), status(EMPTY), capacity(_capacity) {
 }
 
+// ===== GETTERS =====
 int Table::getID() const { return id; }
 TableStatus Table::getStatus() const { return status; }
 int Table::getCapacity() const { return capacity; }
 
+// ===== SETTERS =====
 void Table::setStatus(TableStatus s) { status = s; }
 
 void Table::setCapacity(int c) {
@@ -20,19 +22,21 @@ void Table::setCapacity(int c) {
     capacity = c;
 }
 
+// ===== MARK STATUS =====
 void Table::markWaiting() { status = WAITING; }
 void Table::markOccupied() { status = OCCUPIED; }
 void Table::markEmpty() { status = EMPTY; }
 
+// ===== DISPLAY =====
 void Table::display() const {
-    cout << "Table ID: " << id
-        << " | Capacity: " << capacity
-        << " | Status: ";
+    cout << "Ban: " << id
+        << " | Suc chua: " << capacity
+        << " | Trang thai: ";
     switch (status) {
-    case EMPTY:    cout << "EMPTY"; break;
-    case WAITING:  cout << "WAITING"; break;
-    case OCCUPIED: cout << "OCCUPIED"; break;
-    default:       cout << "UNKNOWN"; break;
+    case EMPTY:    cout << "Trong"; break;
+    case WAITING:  cout << "Cho phuc vu"; break;
+    case OCCUPIED: cout << "Đang su dung"; break;
+    default:       cout << "Khong xac dinh"; break;
     }
     cout << endl;
 }

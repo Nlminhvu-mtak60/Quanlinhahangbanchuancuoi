@@ -4,39 +4,46 @@
 #include "Restaurant.h"
 using namespace std;
 
+// ==== HÀM HỖ TRỢ ==== //
+
+// Xoa bo du lieu thua trong cin sau khi nhap
 void clearInput() {
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 }
 
+// Tam dung man hinh cho nguoi dung nhan ENTER
 void pauseScreen() {
-    cout << "\nPress ENTER to continue...";
+    cout << "\nNhan ENTER de tiep tuc...";
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 }
 
-// ==== MENU ITEM OPS ====
+// ==== CHUC NANG MENU ==== //
 
+// Tai menu tu file
 void menuLoadMenu(Restaurant& res) {
     string filename;
-    cout << "Enter menu file name (default: menu.txt): ";
+    cout << "Nhap ten file menu (mac dinh: menu.txt): ";
     getline(cin, filename);
     if (filename.empty()) filename = "menu.txt";
 
     if (res.loadMenuFromFile(filename))
-        cout << "Loaded menu successfully.\n";
+        cout << "Da tai menu thanh cong.\n";
     else
-        cout << "Failed to load menu.\n";
+        cout << "Khong the tai menu.\n";
 }
 
+// Hien thi tat ca cac mon trong menu
 void menuShowMenu(Restaurant& res) {
     res.showMenu();
 }
 
+// Them mon moi vao menu
 void menuAddMenuItem(Restaurant& res) {
     int typeChoice;
-    cout << "Add Menu Item:\n";
-    cout << "1. Food\n";
-    cout << "2. Drink\n";
-    cout << "Your choice: ";
+    cout << "Them mon vao menu:\n";
+    cout << "1. Mon an\n";
+    cout << "2. Do uong\n";
+    cout << "Lua chon: ";
     cin >> typeChoice;
     clearInput();
 
@@ -44,79 +51,81 @@ void menuAddMenuItem(Restaurant& res) {
     double price;
     string name;
 
-    cout << "Enter ID: ";
+    // Nhap thong tin chung
+    cout << "Nhap ID: ";
     cin >> id;
     clearInput();
 
-    cout << "Enter name: ";
+    cout << "Nhap ten mon: ";
     getline(cin, name);
 
-    cout << "Enter price: ";
+    cout << "Nhap gia: ";
     cin >> price;
 
-    cout << "Enter stock: ";
+    cout << "Nhap so luong con: ";
     cin >> stock;
     clearInput();
 
     MenuItem* item = NULL;
 
-    if (typeChoice == 1) {
+    if (typeChoice == 1) { // Mon an
         string dishType;
         int servingSize;
         char vegChar;
         bool isVegetarian;
 
-        cout << "Enter dish type (appetizer/main course/dessert/...): ";
+        cout << "Nhap loai mon (khai vi/chinh/trang mieng/...): ";
         getline(cin, dishType);
 
-        cout << "Enter serving size (grams): ";
+        cout << "Nhap khoi luong phuc vu (gram): ";
         cin >> servingSize;
 
-        cout << "Is vegetarian? (y/n): ";
+        cout << "Co phai mon chay khong? (y/n): ";
         cin >> vegChar;
         clearInput();
         isVegetarian = (vegChar == 'y' || vegChar == 'Y');
 
+        // Tao mon an moi
         item = new Food(id, name, price, stock,
-            dishType, servingSize, isVegetarian);
+            dishType, servingSize);
     }
-    else if (typeChoice == 2) {
+    else if (typeChoice == 2) { // Do uong
         string beverageType;
         char alcoChar, hotChar;
         bool isAlcoholic, isHot;
 
-        cout << "Enter beverage type (soft drink/juice/beer/...): ";
+        cout << "Nhap loai do uong (nuoc ep/bia/...): ";
         getline(cin, beverageType);
 
-        cout << "Is alcoholic? (y/n): ";
+        cout << "Co con khong? (y/n): ";
         cin >> alcoChar;
 
-        cout << "Is hot? (y = hot / n = cold): ";
-        cin >> hotChar;
-        clearInput();
+      
 
         isAlcoholic = (alcoChar == 'y' || alcoChar == 'Y');
-        isHot = (hotChar == 'y' || hotChar == 'Y');
 
+        // Tao do uong moi
         item = new Drink(id, name, price, stock,
-            beverageType, isAlcoholic, isHot);
+            beverageType, isAlcoholic);
     }
     else {
-        cout << "Invalid type.\n";
+        cout << "Lua chon khong hop le.\n";
         return;
     }
 
+    // Them vao menu cua nha hang
     if (res.addMenuItem(item))
-        cout << "Menu item added.\n";
+        cout << "Da them mon vao menu.\n";
     else {
-        cout << "Failed to add menu item.\n";
+        cout << "Khong the them mon.\n";
         delete item;
     }
 }
 
+// Cap nhat thong tin mon trong menu
 void menuUpdateMenuItem(Restaurant& res) {
     int id;
-    cout << "Enter ID of menu item to update: ";
+    cout << "Nhap ID mon can cap nhat: ";
     cin >> id;
     clearInput();
 
@@ -124,107 +133,116 @@ void menuUpdateMenuItem(Restaurant& res) {
     double newPrice;
     int newStock;
 
-    cout << "Enter new name: ";
+    cout << "Nhap ten moi: ";
     getline(cin, newName);
 
-    cout << "Enter new price: ";
+    cout << "Nhap gia moi: ";
     cin >> newPrice;
 
-    cout << "Enter new stock: ";
+    cout << "Nhap so luong con lai moi: ";
     cin >> newStock;
     clearInput();
 
     if (res.updateMenuItem(id, newName, newPrice, newStock))
-        cout << "Menu item updated.\n";
+        cout << "Cap nhat mon thanh cong.\n";
     else
-        cout << "Failed to update (ID not found).\n";
+        cout << "Khong the cap nhat (ID khong ton tai).\n";
 }
 
+// Xoa mon khoi menu
 void menuRemoveMenuItem(Restaurant& res) {
     int id;
-    cout << "Enter ID of menu item to remove: ";
+    cout << "Nhap ID mon can xoa: ";
     cin >> id;
     clearInput();
 
     if (res.removeMenuItem(id))
-        cout << "Menu item removed.\n";
+        cout << "Da xoa mon khoi menu.\n";
     else
-        cout << "Failed to remove (ID not found).\n";
+        cout << "Khong the xoa (ID khong ton tai).\n";
 }
 
+// Tim mon theo ID
 void menuFindMenuItem(Restaurant& res) {
     int id;
-    cout << "Enter ID of menu item to find: ";
+    cout << "Nhap ID mon can tim: ";
     cin >> id;
     clearInput();
 
     MenuItem* item = res.findMenuItemByID(id);
     if (item) {
-        cout << "Found item:\n";
+        cout << "Tim thay mon:\n";
         item->display();
     }
     else {
-        cout << "Menu item not found.\n";
+        cout << "Khong tim thay mon.\n";
     }
 }
 
-// ==== CUSTOMER OPS ====
+// ==== CHUC NANG KHACH HANG ==== //
 
+// Them khach hang moi
 void menuAddCustomer(Restaurant& res) {
     int id;
     string name, phone;
 
-    cout << "Enter customer ID: ";
+    cout << "Nhap ID khach hang: ";
     cin >> id;
     clearInput();
 
-    cout << "Enter customer name: ";
+    cout << "Nhap ten khach hang: ";
     getline(cin, name);
 
-    cout << "Enter phone: ";
+    cout << "Nhap so dien thoai: ";
     getline(cin, phone);
 
     Customer* c = res.addCustomer(id, name, phone);
-    if (c) cout << "Customer added.\n";
-    else   cout << "Failed to add customer.\n";
+    if (c) cout << "Da them khach hang.\n";
+    else   cout << "Khong the them khach hang.\n";
 }
 
+// Hien thi danh sach khach hang
 void menuShowCustomers(Restaurant& res) {
     res.showCustomers();
 }
 
-// ==== BILL OPS ====
+// ==== CHUC NANG HOA DON ==== //
 
+// Tao hoa don moi
 void menuCreateBill(Restaurant& res) {
     int billID;
-    cout << "Enter new bill ID: ";
+    cout << "Nhap ID hoa don moi: ";
     cin >> billID;
 
     int customerID;
-    cout << "Enter customer ID: ";
+    cout << "Nhap ID khach hang: ";
     cin >> customerID;
     clearInput();
 
     Customer* c = res.findCustomerByID(customerID);
     if (!c) {
-        cout << "Customer not found. Add customer first.\n";
+        cout << "Khach hang khong ton tai. Them khach hang truoc.\n";
         return;
     }
 
+
+
     Bill* bill = res.createBill(billID, c);
+
     if (!bill) {
-        cout << "Cannot create bill (limit reached).\n";
+        cout << "Khong the tao hoa don (da dat gioi han).\n";
         return;
     }
 
     string dt;
-    cout << "Enter date/time (e.g., 2025-12-28 19:30): ";
+    cout << "Nhap ngay/giu (vd: 2025-12-28 19:30): ";
     getline(cin, dt);
     bill->setDateTime(dt);
 
+    // Them mon vao hoa don
     while (true) {
         int itemID;
-        cout << "Enter menu item ID to add (0 to stop): ";
+        cout << "Nhap ID mon (0 de ket thuc): ";
         cin >> itemID;
         if (itemID == 0) {
             clearInput();
@@ -233,67 +251,69 @@ void menuCreateBill(Restaurant& res) {
 
         MenuItem* item = res.findMenuItemByID(itemID);
         if (!item) {
-            cout << "Item not found.\n";
+            cout << "Khong tim thay mon.\n";
             continue;
         }
 
         int quantity;
-        cout << "Enter quantity: ";
+        cout << "Nhap so luong: ";
         cin >> quantity;
         clearInput();
 
         if (!bill->addItem(item, quantity))
-            cout << "Failed to add item.\n";
+            cout << "Khong the them mon.\n";
         else
-            cout << "Item added.\n";
+            cout << "Da them mon.\n";
     }
 
     res.finalizeBill(bill);
-    cout << "Bill saved.\n";
+    cout << "Da luu hoa don.\n";
 }
 
+// Hien thi tat ca hoa don
 void menuShowAllBills(Restaurant& res) {
     res.showAllBills();
 }
 
-// ==== STATISTICS ====
+// ==== THONG KE ==== //
 
+// Hien thi tong doanh thu va khach hang co doanh thu cao nhat
 void menuShowStatistics(Restaurant& res) {
     double total = res.getTotalRevenue();
-    cout << "Total revenue: " << total << endl;
+    cout << "Tong doanh thu: " << total << endl;
 
     Customer* top = res.getTopCustomerByRevenue();
     if (top) {
-        cout << "Top customer:\n";
+        cout << "Khach hang co doanh thu cao nhat:\n";
         top->display();
     }
     else {
-        cout << "No customers yet.\n";
+        cout << "Chua co khach hang nao.\n";
     }
 }
 
-// ==== MAIN MENU ====
-
+// ==== MENU CHINH ==== //
 void printMainMenu() {
-    cout << "\n=========== RESTAURANT SYSTEM ===========\n";
-    cout << "1. Tai Menu tu file \n";
+    cout << "\n=========== HE THONG NHA HANG ===========\n";
+    cout << "1. Tai menu tu file\n";
     cout << "2. Hien thi menu\n";
-    cout << "3. Them mon vao menu \n";
-    cout << "4. Cap nhat menu \n";
-    cout << "5. Xoa mon khoi menu \n";
-    cout << "6. Tim kiem menu theo ma \n";
-    cout << "7. Them Khach hang \n";
-    cout << "8. Hien thi khach hang \n";
-    cout << "9. Tao bill\n";
-    cout << "10. Hien thi tat ca cac bills\n";
+    cout << "3. Them mon vao menu\n";
+    cout << "4. Cap nhat mon trong menu\n";
+    cout << "5. Xoa mon khoi menu\n";
+    cout << "6. Tim mon theo ID\n";
+    cout << "7. Them khach hang\n";
+    cout << "8. Hien thi khach hang\n";
+    cout << "9. Tao hoa don\n";
+    cout << "10. Hien thi tat ca hoa don\n";
     cout << "11. Thong ke doanh thu\n";
-    cout << "0. Exit\n";
+    cout << "0. Thoat\n";
     cout << "=========================================\n";
-    cout << "Your choice: ";
+    cout << "Lua chon cua ban: ";
 }
 
+// ==== HAM MAIN ==== //
 int main() {
-    Restaurant res("My Restaurant");
+    Restaurant res("Nha hang cua toi");
 
     int choice = -1;
     do {
@@ -301,7 +321,7 @@ int main() {
         if (!(cin >> choice)) {
             cin.clear();
             clearInput();
-            cout << "Invalid input. Please enter a number.\n";
+            cout << "Nhap khong hop le. Vui long nhap so.\n";
             continue;
         }
         clearInput();
@@ -318,9 +338,9 @@ int main() {
         case 9: menuCreateBill(res);      pauseScreen(); break;
         case 10: menuShowAllBills(res);   pauseScreen(); break;
         case 11: menuShowStatistics(res); pauseScreen(); break;
-        case 0: cout << "Exiting...\n";   break;
+        case 0: cout << "Dang thoat...\n"; break;
         default:
-            cout << "Invalid choice.\n";
+            cout << "Lua chon khong hop le.\n";
             pauseScreen();
             break;
         }

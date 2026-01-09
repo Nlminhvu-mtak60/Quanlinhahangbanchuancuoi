@@ -1,55 +1,57 @@
-#include "Food.h"
+﻿#include "Food.h"
 #include <iostream>
+#include <iomanip>
 using namespace std;
 
+// Constructor mặc định
 Food::Food()
     : MenuItem(),
     dishType(""),
-    servingSize(0),
-    isVegetarian(false)
+    servingSize(0)
 {
-    category = "Food";
+    category = "Mon an"; // Chuyển category sang tiếng Việt
 }
 
+// Constructor đầy đủ với các thuộc tính
 Food::Food(int _id,
     const string& _name,
     double _price,
     int _stock,
     const string& _dishType,
-    int _servingSize,
-    bool _isVegetarian)
-    : MenuItem(_id, _name, _price, "Food", _stock),
+    int _servingSize)
+    : MenuItem(_id, _name, _price, "Mon an", _stock),
     dishType(_dishType),
-    servingSize(_servingSize),
-    isVegetarian(_isVegetarian) {
+    servingSize(_servingSize) {
 }
 
+// Getter
 string Food::getDishType() const { return dishType; }
 int Food::getServingSize() const { return servingSize; }
-bool Food::getIsVegetarian() const { return isVegetarian; }
 
+// Setter
 void Food::setDishType(const string& _dishType) { dishType = _dishType; }
 
 void Food::setServingSize(int _servingSize) {
-    if (_servingSize < 0) _servingSize = 0;
+    if (_servingSize < 0) _servingSize = 0; // Không cho âm
     servingSize = _servingSize;
 }
 
-void Food::setIsVegetarian(bool _isVegetarian) {
-    isVegetarian = _isVegetarian;
-}
+// Hiển thị thông tin món ăn ra màn hình (tiếng Việt)
+#include <iomanip>
 
 void Food::display() const {
-    cout << "[Food] ID: " << id
-        << " | Name: " << name
-        << " | Price: " << price
-        << " | Stock: " << stock
-        << " | Dish type: " << dishType
-        << " | Serving: " << servingSize << " g"
-        << " | Vegetarian: " << (isVegetarian ? "Yes" : "No")
+    cout << left
+        << setw(8) << "[Food]"
+        << setw(6) << id
+        << setw(20) << name
+        << setw(10) << price
+        << setw(8) << stock
+        << setw(18) << dishType
+        << setw(10) << (to_string(servingSize) + "g")
         << endl;
 }
 
+// Tạo bản sao đối tượng
 MenuItem* Food::clone() const {
     return new Food(*this);
 }

@@ -1,7 +1,8 @@
-﻿#ifndef MENUITEM_H
-#define MENUITEM_H
+﻿#pragma once
 
+#include <iostream>
 #include <string>
+
 using namespace std;
 
 class MenuItem {
@@ -9,8 +10,9 @@ protected:
     int id;
     string name;
     double price;
+    int stock;
     string category;
-
+        
 public:
     MenuItem();
     MenuItem(int _id,
@@ -32,11 +34,10 @@ public:
     void setStock(int _stock);
 
     bool isAvailable() const;
-    void reduceStock(int quantity);
+    void reduceStock(int quantity); 
     void restock(int quantity);
 
     virtual void display() const = 0;
     virtual MenuItem* clone() const = 0;
 };
 
-#endif // MENUITEM_H

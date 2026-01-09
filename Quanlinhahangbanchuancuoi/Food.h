@@ -9,7 +9,6 @@ class Food : public MenuItem {
 private:
     string dishType;     // appetizer, main course, dessert, ...
     int    servingSize;  // grams
-    bool   isVegetarian; // true = vegetarian
 
 public:
     Food();
@@ -18,16 +17,13 @@ public:
         double _price,
         int _stock,
         const string& _dishType,
-        int _servingSize,
-        bool _isVegetarian);
+        int _servingSize);
 
     string getDishType() const;
     int    getServingSize() const;
-    bool   getIsVegetarian() const;
 
     void setDishType(const string& _dishType);
     void setServingSize(int _servingSize);
-    void setIsVegetarian(bool _isVegetarian);
 
     virtual void display() const override;
     virtual MenuItem* clone() const override;

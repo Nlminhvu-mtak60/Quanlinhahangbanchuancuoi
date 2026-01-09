@@ -10,16 +10,16 @@ private:
 
 public:
     OrderItem();
-    OrderItem(MenuItem* _item, int _quantity);
+	OrderItem(MenuItem* _item, int _quantity); // Khởi tạo với con trỏ đến MenuItem và số lượng món hàng
 
-    MenuItem* getItem() const;
-    int getQuantity() const;
+	MenuItem* getItem() const; // Lấy con trỏ đến MenuItem được đặt hàng 
+	int getQuantity() const; // Lấy số lượng món hàng được đặt
 
-    void setItem(MenuItem* _item);
-    void setQuantity(int q);
+	void setItem(MenuItem* _item); // Đặt con trỏ đến MenuItem được đặt hàng
+	void setQuantity(int q); // Đặt số lượng món hàng được đặt 
 
-    double getTotal() const;
-    void display() const;
+	double getTotal() const; // Tính tổng tiền của món hàng (giá * số lượng)
+	void display() const;	// Hiển thị thông tin món hàng được đặt
 };
 
 #endif // ORDERITEM_H
